@@ -96,6 +96,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 .bkVw{display:flex;gap:6px;justify-content:flex-end;margin:-2px 0 8px}.bkVw button{border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);min-height:38px;padding:0 12px;font-weight:700}.bkVw button.on{border-color:var(--pri);color:var(--pri);background:light-dark(#fff0e0,#2e2015)}
 .bkRow h4{margin:12px 0 6px;color:var(--pri)}.bkRow h4 small{color:var(--mut);font-weight:400}.bkScroll{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory;scrollbar-width:none}.bkScroll .bkK{flex:none;width:150px;scroll-snap-align:start}
 .bkGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bkK{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 8px;color:var(--ink);box-shadow:0 3px 10px #0000000f}.bkKa{width:72px;height:72px;border-radius:22px;display:grid;place-items:center;font-size:38px;background:radial-gradient(circle,#fff8e0,#f3cf7c)}.bkK b{font-size:1em;line-height:1.3}.bkK em{font-style:normal;font-size:.8em;background:light-dark(#fdf0d5,#3a2a15);color:#b5651d;border-radius:999px;padding:2px 10px}.bkK small{font-size:.78em;background:light-dark(#f6e6dc,#3a2020);color:light-dark(#7a1424,#ffb0a8);border-radius:999px;padding:2px 10px}
+.bkSearch input{width:100%;margin:0 0 10px;border-radius:14px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.bkTools{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.bkJaap{margin:12px 0;padding:12px;border:1px dashed #e0a030;border-radius:16px;text-align:center}.bkJc{width:150px;height:150px;border-radius:50%;border:6px solid #e0a030;background:radial-gradient(circle,#fff8e0,#f3cf7c);color:#6B1530;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;margin:6px auto;touch-action:manipulation}.bkJc b{font-size:44px;line-height:1}.bkJc small{font-size:12px}.bkJaap .btn{display:block;margin:6px auto 0}
 </style>
 </head>
 <body>
@@ -5938,6 +5940,393 @@ pBhakti=function(){const h=_pBhakti0();if(BKI&&h.includes('data-bkb'))return h;
   out=out.replace(/<div class="bkL">[\s\S]*?<\/div>\n <p class="small mut">/,`<div class="bkL bkLc">${body||`<p class="mut">${Z('Nothing here yet for this choice.','इस चुनाव में अभी कुछ नहीं है।')}</p>`}</div>\n <p class="small mut">`)}
  return out};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bkv]');if(!b)return;BKV=b.dataset.bkv;store.set('nr-bkv',BKV);$('bhaktiBody').innerHTML=pBhakti()});
+
+
+/* ===== Bhakti part 4: more aarti, stotra, mantra, bhajan; favourites, search, copy, jaap counter ===== */
+const BMORE4=[
+['ar_sn','ar','vis','Om Jai Lakshmi Ramana (Satyanarayan)','ॐ जय लक्ष्मी रमणा (सत्यनारायण)','After Satyanarayan katha · Purnima','सत्यनारायण कथा के बाद · पूर्णिमा',
+`ॐ जय लक्ष्मी रमणा, स्वामी जय लक्ष्मी रमणा।
+सत्यनारायण स्वामी, जन पातक हरणा॥ ॐ जय लक्ष्मी रमणा॥
+
+रत्न जड़ित सिंहासन, अद्भुत छवि राजे।
+नारद करत निरंतर, घंटा ध्वनि बाजे॥ ॐ जय...॥
+
+प्रकट भए कलि कारण, द्विज को दरस दियो।
+बूढ़ो ब्राह्मण बनकर, कंचन महल कियो॥ ॐ जय...॥
+
+दुर्बल भील कठारो, जिन पर कृपा करी।
+चंद्रचूड़ एक राजा, जिनकी विपत्ति हरी॥ ॐ जय...॥
+
+वैश्य मनोरथ पायो, श्रद्धा तज दीन्हीं।
+सो फल भोग्यो प्रभुजी, फिर स्तुति कीन्हीं॥ ॐ जय...॥
+
+भाव भक्ति के कारण, छिन-छिन रूप धर्यो।
+श्रद्धा धारण कीन्हीं, तिनको काज सर्यो॥ ॐ जय...॥
+
+ग्वाल-बाल संग राजा, बन में भक्ति करी।
+मनवांछित फल दीन्हों, दीनदयाल हरी॥ ॐ जय...॥
+
+चढ़त प्रसाद सवायो, कदली फल मेवा।
+धूप दीप तुलसी से, राजी सत्यदेवा॥ ॐ जय...॥
+
+श्री सत्यनारायण जी की आरती, जो कोई नर गावे।
+तन-मन-सुख-संपत्ति, मनवांछित फल पावे॥ ॐ जय लक्ष्मी रमणा॥`],
+['ar_rc','ar','ram','Aarti Kije Ramchandra Ji Ki','आरती कीजै रामचंद्र जी की','Aarti of Shri Ram · Ram Navami','श्री राम की आरती · राम नवमी',
+`आरती कीजै रामचंद्र जी की।
+हरि-हरि दुष्टदलन सीतापति जी की॥
+
+पहली आरती पुष्पन की माला।
+काली नाग नाथ लाये गोपाला॥
+
+दूसरी आरती देवकी नंदन।
+भक्त उबारन कंस निकंदन॥
+
+तीसरी आरती त्रिभुवन मोहे।
+रत्न सिंहासन सीता रामजी सोहे॥
+
+चौथी आरती चहुं युग पूजा।
+देव निरंजन स्वामी और न दूजा॥
+
+पांचवीं आरती राम को भावे।
+रामजी का यश नामदेव जी गावें॥
+
+आरती कीजै रामचंद्र जी की।
+हरि-हरि दुष्टदलन सीतापति जी की॥`],
+['ar_yk','ar','kri','Aarti Yugal Kishore Ki','आरती युगलकिशोर की कीजै','Aarti of Radha-Krishna','राधा-कृष्ण की आरती',
+`आरती युगलकिशोर की कीजै।
+तन मन धन न्यौछावर कीजै॥
+
+गौरश्याम मुख निरखन लीजै।
+हरि का रूप नयन भरि पीजै॥
+
+रवि शशि कोटि बदन की शोभा।
+ताहि निरखि मेरो मन लोभा॥
+
+ओढ़े नील पीत पट सारी।
+कुंजबिहारी गिरिवरधारी॥
+
+फूलन सेज फूल की माला।
+रत्न सिंहासन बैठे नंदलाला॥
+
+कंचन थार कपूर की बाती।
+हरि आए निर्मल भई छाती॥
+
+श्री पुरुषोत्तम गिरिवरधारी।
+आरती करें सकल नर नारी॥
+
+नंदनंदन बृजभान किशोरी।
+परमानंद स्वामी अविचल जोरी॥`],
+['ar_sa','ar','sar','Om Jai Saraswati Mata','ॐ जय सरस्वती माता','Aarti of Maa Saraswati · Basant Panchami','माँ सरस्वती की आरती · बसंत पंचमी',
+`ॐ जय सरस्वती माता, मैया जय सरस्वती माता।
+सदगुण वैभव शालिनी, त्रिभुवन विख्याता॥ ॐ जय सरस्वती माता॥
+
+चन्द्रवदनि पद्मासिनी, द्युति मंगलकारी।
+सोहे शुभ हंस सवारी, अतुल तेजधारी॥ ॐ जय...॥
+
+बाएं कर में वीणा, दाएं कर माला।
+शीश मुकुट मणि सोहे, गल मोतियन माला॥ ॐ जय...॥
+
+देवी शरण जो आए, उनका उद्धार किया।
+पैठी मंथरा दासी, रावण संहार किया॥ ॐ जय...॥
+
+विद्या ज्ञान प्रदायिनी, ज्ञान प्रकाश भरो।
+मोह अज्ञान और तिमिर का, जग से नाश करो॥ ॐ जय...॥
+
+धूप दीप फल मेवा, माँ स्वीकार करो।
+ज्ञानचक्षु दे माता, जग निस्तार करो॥ ॐ जय...॥
+
+माँ सरस्वती की आरती, जो कोई जन गावे।
+हितकारी सुखकारी, ज्ञान भक्ति पावे॥ ॐ जय सरस्वती माता॥`],
+['ar_sh','ar','gra','Jai Jai Shri Shanidev','जय जय श्री शनिदेव','Aarti of Shani dev · Saturday','शनि देव की आरती · शनिवार',
+`जय जय श्री शनिदेव भक्तन हितकारी।
+सूरज के पुत्र प्रभु छाया महतारी॥ जय जय श्री शनिदेव॥
+
+श्याम अंक वक्र दृष्टि चतुर्भुजा धारी।
+नीलाम्बर धार नाथ गज की असवारी॥ जय जय...॥
+
+क्रीट मुकुट शीश राजित दिपत है लिलारी।
+मुक्तन की माला गले शोभित बलिहारी॥ जय जय...॥
+
+मोदक मिष्ठान पान चढ़त हैं सुपारी।
+लोहा तिल तेल उड़द महिषी अति प्यारी॥ जय जय...॥
+
+देव दनुज ऋषि मुनि सुमिरत नर नारी।
+विश्वनाथ धरत ध्यान शरण हैं तुम्हारी॥ जय जय श्री शनिदेव॥`],
+['ar_ga','ar','dur','Om Jai Gange Mata','ॐ जय गंगे माता','Aarti of Maa Ganga · Ganga Dussehra','माँ गंगा की आरती · गंगा दशहरा',
+`ॐ जय गंगे माता, श्री जय गंगे माता।
+जो नर तुमको ध्याता, मनवांछित फल पाता॥ ॐ जय गंगे माता॥
+
+चंद्र सी ज्योति तुम्हारी, जल निर्मल आता।
+शरण पड़े जो तेरी, सो नर तर जाता॥ ॐ जय...॥
+
+पुत्र सगर के तारे, सब जग को ज्ञाता।
+कृपा दृष्टि तुम्हारी, त्रिभुवन सुखदाता॥ ॐ जय...॥
+
+एक ही बार जो तेरी, शरणागति आता।
+यम की त्रास मिटाकर, परम गति पाता॥ ॐ जय...॥
+
+आरती मात तुम्हारी, जो जन नित गाता।
+दास वही सहज में, मुक्ति को पाता॥ ॐ जय गंगे माता॥`],
+['st_ru','st','shi','Shri Rudrashtakam','श्री रुद्राष्टकम्','Ramcharitmanas, Uttar kand · Monday','रामचरितमानस, उत्तर कांड · सोमवार',
+`नमामीशमीशान निर्वाणरूपं विभुं व्यापकं ब्रह्मवेदस्वरूपम्।
+निजं निर्गुणं निर्विकल्पं निरीहं चिदाकाशमाकाशवासं भजेऽहम्॥ १॥
+
+निराकारमोङ्कारमूलं तुरीयं गिरा ज्ञान गोतीतमीशं गिरीशम्।
+करालं महाकाल कालं कृपालं गुणागार संसारपारं नतोऽहम्॥ २॥
+
+तुषाराद्रि संकाश गौरं गभीरं मनोभूत कोटि प्रभा श्री शरीरम्।
+स्फुरन्मौलि कल्लोलिनी चारु गङ्गा लसद्भालबालेन्दु कण्ठे भुजङ्गा॥ ३॥
+
+चलत्कुण्डलं भ्रू सुनेत्रं विशालं प्रसन्नाननं नीलकण्ठं दयालम्।
+मृगाधीशचर्माम्बरं मुण्डमालं प्रियं शङ्करं सर्वनाथं भजामि॥ ४॥
+
+प्रचण्डं प्रकृष्टं प्रगल्भं परेशं अखण्डं अजं भानुकोटिप्रकाशम्।
+त्रयः शूल निर्मूलनं शूलपाणिं भजेऽहं भवानीपतिं भावगम्यम्॥ ५॥
+
+कलातीत कल्याण कल्पान्तकारी सदा सज्जनानन्ददाता पुरारी।
+चिदानन्द संदोह मोहापहारी प्रसीद प्रसीद प्रभो मन्मथारी॥ ६॥
+
+न यावत् उमानाथ पादारविन्दं भजन्तीह लोके परे वा नराणाम्।
+न तावत् सुखं शान्ति सन्तापनाशं प्रसीद प्रभो सर्वभूताधिवासम्॥ ७॥
+
+न जानामि योगं जपं नैव पूजां नतोऽहं सदा सर्वदा शम्भु तुभ्यम्।
+जरा जन्म दुःखौघ तातप्यमानं प्रभो पाहि आपन्नमामीश शम्भो॥ ८॥
+
+रुद्राष्टकमिदं प्रोक्तं विप्रेण हरतोषये।
+ये पठन्ति नरा भक्त्या तेषां शम्भुः प्रसीदति॥`],
+['st_gp','st','gan','Ganesh Pancharatnam','गणेश पंचरत्नम्','Five jewels for Shri Ganesh · morning','श्री गणेश के पाँच रत्न · सुबह',
+`मुदाकरात्तमोदकं सदा विमुक्तिसाधकं
+कलाधरावतंसकं विलासिलोकरक्षकम्।
+अनायकैकनायकं विनाशितेभदैत्यकं
+नताशुभाशुनाशकं नमामि तं विनायकम्॥ १॥
+
+नतेतरातिभीकरं नवोदितार्कभास्वरं
+नमत्सुरारिनिर्जरं नताधिकापदुद्धरम्।
+सुरेश्वरं निधीश्वरं गजेश्वरं गणेश्वरं
+महेश्वरं तमाश्रये परात्परं निरन्तरम्॥ २॥
+
+समस्तलोकशङ्करं निरस्तदैत्यकुञ्जरं
+दरेतरोदरं वरं वरेभवक्त्रमक्षरम्।
+कृपाकरं क्षमाकरं मुदाकरं यशस्करं
+मनस्करं नमस्कृतां नमस्करोमि भास्वरम्॥ ३॥
+
+अकिञ्चनार्तिमार्जनं चिरन्तनोक्तिभाजनं
+पुरारिपूर्वनन्दनं सुरारिगर्वचर्वणम्।
+प्रपञ्चनाशभीषणं धनञ्जयादिभूषणं
+कपोलदानवारणं भजे पुराणवारणम्॥ ४॥
+
+नितान्तकान्तदन्तकान्तिमन्तकान्तकात्मजं
+अचिन्त्यरूपमन्तहीनमन्तरायकृन्तनम्।
+हृदन्तरे निरन्तरं वसन्तमेव योगिनां
+तमेकदन्तमेव तं विचिन्तयामि सन्ततम्॥ ५॥
+
+महागणेशपञ्चरत्नमादरेण योऽन्वहं
+प्रजल्पति प्रभातके हृदि स्मरन् गणेश्वरम्।
+अरोगतामदोषतां सुसाहितीं सुपुत्रतां
+समाहितायुरष्टभूतिमभ्युपैति सोऽचिरात्॥`],
+['st_ml','st','lak','Mahalakshmi Ashtakam','महालक्ष्म्यष्टकम्','Padma Purana · Friday','पद्म पुराण · शुक्रवार',
+`नमस्तेऽस्तु महामाये श्रीपीठे सुरपूजिते।
+शङ्खचक्रगदाहस्ते महालक्ष्मि नमोऽस्तु ते॥ १॥
+
+नमस्ते गरुडारूढे कोलासुरभयङ्करि।
+सर्वपापहरे देवि महालक्ष्मि नमोऽस्तु ते॥ २॥
+
+सर्वज्ञे सर्ववरदे सर्वदुष्टभयङ्करि।
+सर्वदुःखहरे देवि महालक्ष्मि नमोऽस्तु ते॥ ३॥
+
+सिद्धिबुद्धिप्रदे देवि भुक्तिमुक्तिप्रदायिनि।
+मन्त्रमूर्ते सदा देवि महालक्ष्मि नमोऽस्तु ते॥ ४॥
+
+आद्यन्तरहिते देवि आद्यशक्तिमहेश्वरि।
+योगजे योगसम्भूते महालक्ष्मि नमोऽस्तु ते॥ ५॥
+
+स्थूलसूक्ष्ममहारौद्रे महाशक्तिमहोदरे।
+महापापहरे देवि महालक्ष्मि नमोऽस्तु ते॥ ६॥
+
+पद्मासनस्थिते देवि परब्रह्मस्वरूपिणि।
+परमेशि जगन्मातर्महालक्ष्मि नमोऽस्तु ते॥ ७॥
+
+श्वेताम्बरधरे देवि नानालङ्कारभूषिते।
+जगत्स्थिते जगन्मातर्महालक्ष्मि नमोऽस्तु ते॥ ८॥
+
+महालक्ष्म्यष्टकं स्तोत्रं यः पठेद्भक्तिमान्नरः।
+सर्वसिद्धिमवाप्नोति राज्यं प्राप्नोति सर्वदा॥`],
+['mn_du','mn','dur','Durga mantras','दुर्गा मंत्र','Navratri, Friday','नवरात्रि, शुक्रवार',
+`सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके।
+शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते॥
+
+या देवी सर्वभूतेषु शक्तिरूपेण संस्थिता।
+नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः॥
+
+या देवी सर्वभूतेषु मातृरूपेण संस्थिता।
+नमस्तस्यै नमस्तस्यै नमस्तस्यै नमो नमः॥
+
+ॐ ऐं ह्रीं क्लीं चामुण्डायै विच्चे॥`,'O auspicious one who fulfils every aim, our refuge, three-eyed Gauri, Narayani, we bow to you. To the goddess present in all beings as power and as mother, our salutations again and again.','सब मंगल करने वाली, सब काम सिद्ध करने वाली, शरण देने वाली माँ गौरी नारायणी को नमस्कार। जो देवी सब प्राणियों में शक्ति और माता के रूप में हैं, उन्हें बार-बार नमस्कार।'],
+['mn_ha','mn','han','Hanuman stuti','हनुमान स्तुति','Tuesday, Saturday','मंगलवार, शनिवार',
+`अतुलितबलधामं हेमशैलाभदेहं
+दनुजवनकृशानुं ज्ञानिनामग्रगण्यम्।
+सकलगुणनिधानं वानराणामधीशं
+रघुपतिप्रियभक्तं वातजातं नमामि॥
+
+मनोजवं मारुततुल्यवेगं
+जितेन्द्रियं बुद्धिमतां वरिष्ठम्।
+वातात्मजं वानरयूथमुख्यं
+श्रीरामदूतं शरणं प्रपद्ये॥`],
+['mn_kr','mn','kri','Krishna mantras','कृष्ण मंत्र','Janmashtami, Wednesday','जन्माष्टमी, बुधवार',
+`वसुदेवसुतं देवं कंसचाणूरमर्दनम्।
+देवकीपरमानन्दं कृष्णं वन्दे जगद्गुरुम्॥
+
+कृष्णाय वासुदेवाय हरये परमात्मने।
+प्रणतक्लेशनाशाय गोविन्दाय नमो नमः॥
+
+हरे कृष्ण हरे कृष्ण कृष्ण कृष्ण हरे हरे।
+हरे राम हरे राम राम राम हरे हरे॥`],
+['mn_sh','mn','shi','Karpur Gauram (after aarti)','कर्पूरगौरं (आरती के बाद)','Said after every aarti','हर आरती के बाद',
+`कर्पूरगौरं करुणावतारं
+संसारसारं भुजगेन्द्रहारम्।
+सदा वसन्तं हृदयारविन्दे
+भवं भवानीसहितं नमामि॥`,'I bow to Shiv, white as camphor, the form of compassion, essence of the world, wearing the serpent king, who lives always in the lotus of the heart, with Bhavani.','कपूर जैसे गोरे, करुणा के अवतार, संसार के सार, सर्पों का हार पहने, सदा हृदय कमल में रहने वाले शिव-पार्वती को नमस्कार।'],
+['mn_su','mn','sur','12 names of Surya (Surya namaskar)','सूर्य के 12 नाम (सूर्य नमस्कार)','One name with each round, at sunrise','सूर्योदय पर, हर चक्र में एक नाम',
+`ॐ मित्राय नमः॥
+ॐ रवये नमः॥
+ॐ सूर्याय नमः॥
+ॐ भानवे नमः॥
+ॐ खगाय नमः॥
+ॐ पूष्णे नमः॥
+ॐ हिरण्यगर्भाय नमः॥
+ॐ मरीचये नमः॥
+ॐ आदित्याय नमः॥
+ॐ सवित्रे नमः॥
+ॐ अर्काय नमः॥
+ॐ भास्कराय नमः॥`],
+['mn_sa','mn','sar','Saraswati mantra for students','विद्यार्थियों का सरस्वती मंत्र','Before study','पढ़ाई से पहले',
+`सरस्वति नमस्तुभ्यं वरदे कामरूपिणि।
+विद्यारम्भं करिष्यामि सिद्धिर्भवतु मे सदा॥
+
+ॐ ऐं सरस्वत्यै नमः॥`,'O Saraswati, giver of boons, I bow to you; I begin my studies, may I always succeed.','हे वर देने वाली सरस्वती माँ, आपको नमस्कार; मैं पढ़ाई शुरू कर रहा हूँ, मुझे सदा सफलता मिले।'],
+['mn_pu','mn','all','Puja mantras: guru, peace, forgiveness','पूजा के ज़रूरी मंत्र: गुरु, शांति, क्षमा','Start and end of every puja','हर पूजा की शुरुआत और अंत में',
+`## गुरु वंदना
+गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः।
+गुरुः साक्षात् परब्रह्म तस्मै श्रीगुरवे नमः॥
+
+## शांति मंत्र
+ॐ सह नाववतु। सह नौ भुनक्तु। सह वीर्यं करवावहै।
+तेजस्वि नावधीतमस्तु मा विद्विषावहै॥ ॐ शान्तिः शान्तिः शान्तिः॥
+
+ॐ पूर्णमदः पूर्णमिदं पूर्णात्पूर्णमुदच्यते।
+पूर्णस्य पूर्णमादाय पूर्णमेवावशिष्यते॥ ॐ शान्तिः शान्तिः शान्तिः॥
+
+ॐ सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः।
+सर्वे भद्राणि पश्यन्तु मा कश्चिद्दुःखभाग्भवेत्॥
+
+## क्षमा प्रार्थना (पूजा के अंत में)
+आवाहनं न जानामि न जानामि विसर्जनम्।
+पूजां चैव न जानामि क्षमस्व परमेश्वर॥
+मन्त्रहीनं क्रियाहीनं भक्तिहीनं जनार्दन।
+यत्पूजितं मया देव परिपूर्णं तदस्तु मे॥`],
+['bh_mg','bh','kri','Mere To Girdhar Gopal','मेरे तो गिरधर गोपाल','Krishna bhajan','कृष्ण भजन',
+`मेरे तो गिरधर गोपाल, दूसरो न कोई।
+जाके सिर मोर मुकुट, मेरो पति सोई॥
+
+तात मात भ्रात बंधु, आपनो न कोई।
+छाँड़ि दई कुल की कानि, कहा करिहै कोई॥
+
+संतन ढिग बैठि बैठि, लोक लाज खोई।
+अँसुवन जल सींचि सींचि, प्रेम बेलि बोई॥
+
+अब तो बेल फैल गई, आनँद फल होई।
+भगत देखि राजी हुई, जगत देखि रोई॥
+
+दासी मीरा लाल गिरधर, तारो अब मोही॥`],
+['bh_ch','bh','ram','Jhini Jhini Bini Chadariya','झीनी झीनी बीनी चदरिया','Nirgun bhajan','निर्गुण भजन',
+`झीनी झीनी बीनी चदरिया॥
+
+काहे कै ताना काहे कै भरनी, कौन तार से बीनी चदरिया॥
+इंगला पिंगला ताना भरनी, सुषमन तार से बीनी चदरिया॥
+आठ कँवल दल चरखा डोलै, पाँच तत्त गुन तीनी चदरिया॥
+साँई को सियत मास दस लागे, ठोंक ठोंक कै बीनी चदरिया॥
+सो चादर सुर नर मुनि ओढ़ी, ओढ़ि कै मैली कीनी चदरिया॥
+दास कबीर जतन से ओढ़ी, ज्यों की त्यों धर दीनी चदरिया॥`,'The body is a fine cloth woven by God from the five elements; gods, men and sages wore it and stained it, but the true devotee wears it with care and returns it spotless.','यह शरीर पाँच तत्वों से बुनी एक महीन चादर है; सबने इसे ओढ़कर मैला किया, पर सच्चा भक्त इसे जतन से ओढ़कर जैसी मिली थी वैसी ही लौटा देता है।'],
+['bh_av','bh','kri','Prabhu More Avgun Chit Na Dharo','प्रभु मोरे अवगुण चित न धरो','Prayer bhajan','प्रार्थना भजन',
+`प्रभु मोरे अवगुण चित न धरो।
+समदरसी है नाम तिहारो, चाहो तो पार करो॥
+
+एक लोहा पूजा में राखत, एक घर बधिक परो।
+सो दुविधा पारस नहीं जानत, कंचन करत खरो॥
+
+एक नदिया एक नाल कहावत, मैलो नीर भरो।
+जब मिलि कर दोउ एक बरन भए, सुरसरि नाम परो॥
+
+तन माया ज्यों ब्रह्म कहावत, सूर सु मिलि बिगरो।
+कै इनको निरधार कीजिए, कै प्रन जात टरो॥`],
+['bh_rr','bh','ram','Raghupati Raghav Raja Ram','रघुपति राघव राजाराम','Ram dhun','राम धुन',
+`रघुपति राघव राजाराम, पतित पावन सीताराम॥
+
+सुंदर विग्रह मेघश्याम, गंगा तुलसी शालिग्राम॥
+
+भद्रगिरीश्वर सीताराम, भगत-जनप्रिय सीताराम॥
+
+जानकीरमणा सीताराम, जय जय राघव सीताराम॥
+
+रघुपति राघव राजाराम, पतित पावन सीताराम॥`],
+['bh_bj','bh','ram','Bhajo Re Bhaiya Ram Govind Hari','भजो रे भैया राम गोविंद हरि','Nirgun bhajan','निर्गुण भजन',
+`भजो रे भैया राम गोविंद हरि।
+राम गोविंद हरि, भजो रे भैया राम गोविंद हरि॥
+
+जप तप साधन कछु नहिं लागत, खरचत नहिं गठरी॥
+संतति संपति सुख के कारन, जासे भूल परी॥
+कहत कबीर राम नहीं जा मुख, ता मुख धूल भरी॥`],
+['bh_gg','bh','gan','Gaiye Ganpati Jagvandan','गाइये गणपति जगवंदन','Ganesh bhajan · start of any kirtan','गणेश भजन · हर कीर्तन की शुरुआत',
+`गाइये गणपति जगवंदन।
+शंकर सुवन भवानी नंदन॥
+
+सिद्धि सदन गज वदन विनायक।
+कृपा सिंधु सुंदर सब लायक॥
+
+मोदक प्रिय मुद मंगल दाता।
+विद्या बारिधि बुद्धि विधाता॥
+
+मांगत तुलसीदास कर जोरे।
+बसहिं रामसिय मानस मोरे॥`]];
+BMORE4.forEach(b=>{AARTI.push([b[0],b[3],b[4],b[5],b[6],b[7],b[8],b[9]]);ACAT[b[0]]=b[1];BDV[b[0]]=b[2]});
+AREC[4]=[...new Set([...(AREC[4]||[]),'ar_sn'])];AREC[6]=[...new Set([...(AREC[6]||[]),'ar_sh'])];AREC[1]=[...new Set([...(AREC[1]||[]),'st_ru'])];AREC[3]=[...new Set([...(AREC[3]||[]),'st_gp'])];
+// ---------- favourites, search, copy, jaap counter ----------
+let BFAV=(()=>{const v=store.get('nr-bfav',[]);return Array.isArray(v)?v.filter(x=>typeof x==='string').slice(0,200):[]})(),BQ='',BJ=0;
+const bfSave=()=>store.set('nr-bfav',BFAV);
+const isFav=id=>BFAV.includes(id);
+BCAT.unshift(['fav','Favourites','पसंदीदा','⭐']);
+const _bkCat0=bkCat;
+const bkInCat=(id,c)=>c==='all'||(c==='fav'?isFav(id):_bkCat0(id)===c);
+const _pBhakti1=pBhakti;
+pBhakti=function(){
+ if(BKI){const id=BKI,h=_pBhakti1();if(!h.includes('data-bkb'))return h;const a=AARTI.find(x=>x[0]===id),isM=['mn'].includes(_bkCat0(id));
+  const tools=`<div class="bkTools"><button type="button" class="btn btn2" data-bkfav="${id}" aria-pressed="${isFav(id)}">${isFav(id)?'⭐ '+Z('Saved','पसंदीदा में है'):'☆ '+Z('Add to favourites','पसंदीदा में जोड़ें')}</button><button type="button" class="btn btn2" data-bkcp="${id}">📋 ${Z('Copy','कॉपी करें')}</button></div><p class="small" id="bkMsg" role="status"></p>`;
+  const jaap=`<div class="bkJaap"><p class="small"><b>📿 ${Z('Jaap counter','जाप गिनती')}</b> · ${Z('tap the circle for each chant','हर जाप पर गोले को दबाएँ')}</p><button type="button" class="bkJc" data-bkj="+" aria-live="polite" aria-label="${Z('Count one chant','एक जाप गिनें')}"><b id="bkJn">${BJ}</b><small>${Z('of 108','में से 108')} · ${Z('mala','माला')} ${Math.floor(BJ/108)}</small></button><button type="button" class="btn btn2" data-bkj="0">${Z('Reset','फिर से शुरू')}</button></div>`;
+  return h.replace('<div class="aarZ"',tools+'<div class="aarZ"').replace(/(<\/div>)(\s*<p class="small"><b>[^<]*<\/b>[^<]*<\/p>)?(\s*<p class="small mut">[^<]*<\/p><\/div>)$/,(m,a1,a2,a3)=>a1+(a2||'')+(isM||id==='gy'||id==='mm'?jaap:'')+a3)}
+ // list view with search box and favourites category
+ let out;
+ const qq=BQ.trim().toLowerCase();
+ const realFilter=a=>bkInCat(a[0],BKC)&&(BKD==='all'||bkDev(a[0])===BKD||bkDev(a[0])==='all')&&(!qq||(a[1]+' '+a[2]+' '+a[3]+' '+a[4]+' '+a[5]).toLowerCase().includes(qq));
+ const keep=AARTI.slice();const shown=keep.filter(realFilter);
+ AARTI.length=0;AARTI.push(...shown);
+ const prevC=BKC;if(BKC==='fav')BKC='all';
+ try{out=_pBhakti1()}finally{AARTI.length=0;AARTI.push(...keep);BKC=prevC}
+ if(shown.length!==keep.length){const full=_pBhakti1(),hf=full.match(/<div class="bkHero">[\s\S]*?<\/div><\/div>/);if(hf)out=out.replace(/<div class="bkHero">[\s\S]*?<\/div><\/div>/,hf[0])}
+ // put back the category bar with the right selection and counts
+ out=out.replace(/<div class="bkCats">[\s\S]*?<\/div>\n/,`<div class="bkCats">${[['all','All','सभी','✦'],...BCAT].map(c=>`<button type="button" class="bkC${BKC===c[0]?' on':''}" data-bkc="${c[0]}" aria-pressed="${BKC===c[0]}"><i aria-hidden="true">${c[3]}</i><span>${Z(c[1],c[2])}</span>${c[0]==='all'?'':`<small>${keep.filter(a=>bkInCat(a[0],c[0])).length}</small>`}</button>`).join('')}</div>\n`);
+ const sb=`<div class="bkSearch"><label class="sr" for="bkQ">${Z('Search aarti, chalisa, mantra','आरती, चालीसा, मंत्र खोजें')}</label><input id="bkQ" type="search" value="${esc(BQ)}" placeholder="🔍 ${Z('Search: Hanuman, Shiv, Ekadashi…','खोजें: हनुमान, शिव, एकादशी…')}" autocomplete="off" enterkeyhint="search"></div>`;
+ out=out.replace('<div class="bkCats">',sb+'<div class="bkCats">');
+ if(BKC==='fav'&&!shown.length)out=out.replace(/<div class="bkL[^"]*">[\s\S]*?<\/div>\n <p class="small mut">/,`<div class="bkL"><p class="mut">${Z('No favourites yet. Open any aarti or mantra and tap ☆ to save it here.','अभी कोई पसंदीदा नहीं। कोई भी आरती या मंत्र खोलकर ☆ दबाएँ, वह यहाँ आ जाएगा।')}</p></div>\n <p class="small mut">`);
+ return out};
+document.addEventListener('click',e=>{let b;
+ if(b=e.target.closest('[data-bkfav]')){const id=b.dataset.bkfav;BFAV=isFav(id)?BFAV.filter(x=>x!==id):[id,...BFAV];bfSave();BKI=id;$('bhaktiBody').innerHTML=pBhakti();return}
+ if(b=e.target.closest('[data-bkcp]')){const a=AARTI.find(x=>x[0]===b.dataset.bkcp);if(!a)return;const txt=Z(a[1],a[2])+'\n\n'+a[5].replace(/^## /gm,'')+'\n\n— '+T('appT');
+  const ok=()=>{const m=$('bkMsg');if(m)m.textContent=Z('Copied. Paste it anywhere.','कॉपी हो गया। कहीं भी पेस्ट करें।')};
+  try{if(window.AndroidBridge&&AndroidBridge.copyText){AndroidBridge.copyText(txt);ok()}else if(window.webkit&&webkit.messageHandlers&&webkit.messageHandlers.ank){webkit.messageHandlers.ank.postMessage({t:'copy',text:txt});ok()}else navigator.clipboard.writeText(txt).then(ok,()=>{})}catch(_){}return}
+ if(b=e.target.closest('[data-bkj]')){if(b.dataset.bkj==='0')BJ=0;else{BJ++;if(BJ%108===0)try{navigator.vibrate&&navigator.vibrate([60,40,60])}catch(_){}}
+  const n=$('bkJn');if(n){n.textContent=BJ;n.nextElementSibling.textContent=`${Z('of 108','में से 108')} · ${Z('mala','माला')} ${Math.floor(BJ/108)}`}return}
+ if(e.target.closest('[data-bkb]'))BJ=0});
+document.addEventListener('input',e=>{if(e.target.id!=='bkQ')return;BQ=e.target.value.slice(0,40);const pos=e.target.selectionStart;$('bhaktiBody').innerHTML=pBhakti();const q=$('bkQ');if(q){q.focus();try{q.setSelectionRange(pos,pos)}catch(_){}}});
 
 let CONT=null;
 function topicCard(t){return`<div class="card treply"><h3>${T(t)}</h3>${topicReply(t)}</div>`}
