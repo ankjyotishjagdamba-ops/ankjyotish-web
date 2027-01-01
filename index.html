@@ -2679,9 +2679,16 @@ CHART DATA: ${chartBrief2() || "No birth details were given."}`;
     if (!birthK2()) return needK();
     return `<p class="mut">${T("fullP")}</p><div class="row"><button type="button" class="btn" id="rpPdf">${T("dlPdf")}</button><button type="button" class="btn btn2" id="rpHtml">${T("dlHtml")}</button><span id="rpMsg" class="small"></span></div><div id="rpPages" style="margin-top:14px"></div>`;
   }, rFullRender2 = function() {
-    const P2 = reportPages2();
-    if (!P2) return;
-    $("rpPages").innerHTML = P2.join("");
+    const k = [JSON.stringify(D && { w: D.ws, d: D.dob, t: D.tob, p: D.place, g: D.gen }), $("nm") && $("nm").value, $("dob") && $("dob").value, $("tob") && $("tob").value, $("place") && $("place").value, document.documentElement.lang, document.documentElement.dataset.thc, location.hash.length].join("|");
+    let h;
+    if (RPC.k === k && RPC.h) h = RPC.h;
+    else {
+      const P2 = reportPages2();
+      if (!P2) return;
+      h = P2.join("");
+      RPC = { k, h };
+    }
+    $("rpPages").innerHTML = h;
     $("rpPdf").onclick = reportPdf;
     $("rpHtml").onclick = reportHtml;
     $("rpPdf").hidden = !DL;
@@ -4303,8 +4310,15 @@ CHART DATA: ${chartBrief2() || "No birth details were given."}`;
     if (!PLD) return null;
     const parts = t.split(/\s*,\s*/), qn = plNorm(parts[0]), dn2 = (parts[1] || "").toLowerCase(), sn = (parts[2] || "").toLowerCase();
     let best = -1;
-    for (let i = 0; i < PLD.n; i++) {
-      if (PLD.lw[i] !== qn) continue;
+    if (!PLD.ix) {
+      PLD.ix = /* @__PURE__ */ new Map();
+      for (let i = 0; i < PLD.n; i++) {
+        const w = PLD.lw[i], l = PLD.ix.get(w);
+        if (l) l.push(i);
+        else PLD.ix.set(w, [i]);
+      }
+    }
+    for (const i of PLD.ix.get(qn) || []) {
       if (dn2 && plDist(i).toLowerCase() !== dn2) continue;
       if (sn && plSt(i).toLowerCase() !== sn) continue;
       if (best < 0 || PLD.ty[i] < PLD.ty[best]) best = i;
@@ -6764,7 +6778,13 @@ AJP1:${b64e(cleanP2(p))}`;
   async function downloadCard() {
     elToPdf($("rc").parentNode, T("rcH"), $("dlMsg"));
   }
-  $("f").addEventListener("input", render2);
+  {
+    let rT = 0;
+    $("f").addEventListener("input", (e) => {
+      clearTimeout(rT);
+      rT = setTimeout(render2, e.target && e.target.id === "place" ? 700 : 350);
+    });
+  }
   $("nBtn").addEventListener("click", checkNum2);
   $("gBtn").addEventListener("click", gunMilan2);
   $("pDate").addEventListener("change", () => renderPanchang2());
@@ -7881,6 +7901,7 @@ AJP1:${b64e(cleanP2(p))}`;
 .rp .kv div{background:#fff4e4;border-color:#f0d9b5}.rp .kt th{color:#fff;background:#9a3412}.rp .kt td,.rp .kt th{border-color:#f0d9b5;color:#2a0f14}.rp .kt th{color:#fff}
 .rp .chart .pl{fill:var(--mar)}.rp .chart .bgc{fill:#fffaf0}.rp .chart .sn{fill:#7a5a4a}.rp-toc li{margin:4px 0}.mantraR{font-family:var(--fh);color:#9a3412}`;
   let RPCACHE = "";
+  let RPC = { k: "", h: "" };
   const PDFPROPS = ["color", "background-color", "background-image", "border-top-color", "border-right-color", "border-bottom-color", "border-left-color", "outline-color", "text-decoration-color", "column-rule-color", "fill", "stroke", "caret-color", "text-shadow", "box-shadow"];
   let pdfCv = null;
   const pdfCache = /* @__PURE__ */ new Map();
